@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rebuilding Satispay app IA – Davide Zoppi</title>
+    <title>Reshape UX around Satispay's new Home page – Davide Zoppi</title>
     <script>
         (function () {
             var saved = localStorage.getItem('theme');
@@ -14,6 +14,7 @@
         })();
     </script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-redesign.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=IBM+Plex+Mono:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -28,97 +29,221 @@
                     <span>Back</span>
                 </a>
                 <div class="detail-nav-group">
-                    <a class="detail-left-title" href="#summary">Rebuilding Satispay app information architecture</a>
+                    <a class="detail-left-title" href="#summary">Reshape UX around Satispay's new Home page</a>
                     <nav class="detail-nav">
-                        <a href="#problem">The problem</a>
-                        <a href="#research">Research</a>
-                        <a href="#solutions">Solutions</a>
-                        <a href="#impact">Impact &amp; outcomes</a>
-                        <a href="#reflection">Reflections and key learnings</a>
+                        <a href="#evolution">How the app changed</a>
+                        <a href="#goal">The goal</a>
+                        <a href="#research">Research and testing</a>
+                        <a href="#design">Design choices</a>
+                        <a href="#impact">Impact</a>
+                        <a href="#reflection">What we learned</a>
                     </nav>
                 </div>
             </div>
             <div class="detail-right">
-               
-                <h2 id="summary" class="detail-title">Rebuilding Satispay app information architecture</h2>
+
+                <h2 id="summary" class="detail-title">Reshape UX around Satispay's new Home page</h2>
                 <figure class="detail-media">
                     <div class="project-image-wrapper">
-                        <img class="project-image" src="./images/architecture-cover.png" alt="Rebuilding Satispay app information architecture" />
+                        <img class="project-image" src="./images/home/cover.png" alt="The new Satispay Home: main account in the centre, accounts overview and welfare at the sides" />
                     </div>
-                    <p class="project-disclaimer">The new information architecture of the Satispay app</p>
+                    <p class="project-disclaimer">The new Home, live for every user since December 2026</p>
                 </figure>
-                <p class="detail-body">Launched in 2015, Satispay set out to disrupt the European fintech landscape by introducing an independent payment network. By building a proprietary infrastructure, it successfully bypassed traditional banks and issuing circuits like Visa and Mastercard, significantly reducing transaction fees for merchants and enabling seamless micro-payments for everyday users.<br><br> By 2025, Satispay had grown into a big player, with over 5 million users and a network of 350,000+ merchants. To sustain this rapid growth and unlock new revenue streams, Satispay evolved from a payment tool into a multi-service financial app, expanding into meal vouchers, personal savings, PA payments, and more services.</p>
-                
+                <div class="detail-body detail-text is-soft">
+                    <p class="detail-lead">Why redesign the Home?</p>
+                    <p>Satispay began as a way to pay shops and friends. By 2026 it also had a debit card, a personal IBAN, instalments, savings, investments and company welfare. <strong>The Home hadn't caught up</strong>: the card was a small icon in the corner, Pay in 3 was the last slide of a carousel, and the IBAN wasn't there at all.</p>
+                    <p>I was the product designer on the project, from concept to release.</p>
+                </div>
+                <figure class="detail-media detail-numbers">
+                    <div class="detail-stats">
+                        <div class="stat" role="group" aria-label="+15.8% users ordering a card">
+                            <p class="stat-value" data-count="15.8" data-decimals="1" data-prefix="+" data-suffix="%">+15.8%</p>
+                            <p class="stat-label">Users ordering<br>a card</p>
+                        </div>
+                        <div class="stat" role="group" aria-label="+7.3% card payments per user">
+                            <p class="stat-value" data-count="7.3" data-decimals="1" data-prefix="+" data-suffix="%">+7.3%</p>
+                            <p class="stat-label">Card payments<br>per user</p>
+                        </div>
+                        <div class="stat" role="group" aria-label="+5.9% users activating an IBAN">
+                            <p class="stat-value" data-count="5.9" data-decimals="1" data-prefix="+" data-suffix="%">+5.9%</p>
+                            <p class="stat-label">Users activating<br>an IBAN</p>
+                        </div>
+                    </div>
+                    <p class="project-disclaimer">New UX vs Control, A/B test. All three are statistically significant.</p>
+                </figure>
 
-                <h3 id="problem" class="detail-subtitle">The problem</h3>
+
+                <h3 id="evolution" class="detail-subtitle">From paying to managing money</h3>
+                <p class="detail-body">Every new product changed what the app was for, and the structure had to follow.</p>
                 <figure class="detail-media">
-                    <div class="project-image-wrapper is-placeholder">
-                        <p>Image placeholder<br>The app's structure before the redesign</p>
-                    </div>
-                    <p class="project-disclaimer">The app's structure before the redesign</p>
+                    <ol class="phases">
+                        <li class="phase">
+                            <div class="phase-screen"><img src="./images/home/home-2019.png" alt="Satispay in 2019: the app opens on a list of nearby shops" /></div>
+                            <p class="phase-date">2019</p>
+                            <p class="phase-title">Pay</p>
+                            <p class="phase-text">No Home. The app opens on the shops around you.</p>
+                            <p class="phase-tabs">Shops · Contacts · Services · Profile</p>
+                        </li>
+                        <li class="phase">
+                            <div class="phase-screen"><img src="./images/home/home-2025.png" alt="Satispay in 2025: Balance, savings, vouchers and instalments stacked in boxes" /></div>
+                            <p class="phase-date">2025</p>
+                            <p class="phase-title">Add</p>
+                            <p class="phase-text">Every new product gets its own box on one page.</p>
+                            <p class="phase-tabs">Account · Services · Invite · Investments · Points</p>
+                        </li>
+                        <li class="phase">
+                            <div class="phase-screen"><img src="./images/home/home-2026-03.png" alt="Satispay in March 2026: a carousel of wallets and five tabs" /></div>
+                            <p class="phase-date">March 2026</p>
+                            <p class="phase-title">Organise</p>
+                            <p class="phase-text">Wallets go in a carousel, each area gets a tab.</p>
+                            <p class="phase-tabs">Home · Accounts · Savings · Investments · Services</p>
+                        </li>
+                        <li class="phase">
+                            <div class="phase-screen"><img src="./images/home/home-2026-12.png" alt="Satispay in December 2026: accounts, card and Balance together on the Home" /></div>
+                            <p class="phase-date">December 2026</p>
+                            <p class="phase-title">Scale</p>
+                            <p class="phase-text">Accounts and card move into the Home. One tab less.</p>
+                            <p class="phase-tabs">Home · Savings · Investments · Services</p>
+                        </li>
+                    </ol>
+                    <p class="project-disclaimer">Tabs and first screen in each phase. 2019 screen from <a href="https://www.ilpost.it/2019/03/11/satispay-come-funziona/" target="_blank" rel="noopener">Il Post</a>.</p>
                 </figure>
-                <p class="detail-body">As new business lines were added year after year, the app's core architecture faced a critical threshold. The primary design challenge was to integrate new feature without adding complexity to the experience, preserving the speed and simplicity of daily payment flows while actively driving engagement.<br><br>The second objective was to standardise the payment experience. By designing a universal entry point, we simplified the mental model for users, creating a seamless and predictable payment flow that handled both in store payments and peer-to-peer (P2P) transactions effortlessly.</p>
-                
+                <p class="detail-body">First we had to change the structure, but being careful not to harm the business. The March release did that, and taught us two things: <strong>what sits behind a swipe gets lost</strong> (instalment payments dropped slightly), and a change this big needs a proper introduction: active users found the new layout crowded.</p>
 
-                <h3 id="research" class="detail-subtitle">Research</h3>
-                <p class="detail-body">
-                 Users were central to our research strategy from day one. In the initial phase, we involved users to redefine the app’s feature hierarchy and architecture. We then conducted usability testing to validate the new information architecture, track Time-on-Task, and benchmark alternative navigation flows.
-                 <br><br>
-                To ensure high-confidence data, we segmented testing across two distinct user cohorts:
-                </p>
+
+                <h3 id="goal" class="detail-subtitle">The goal: help people get more from Satispay</h3>
+                <figure class="detail-media">
+                    <div class="goals">
+                        <div class="goal">
+                            <h4>Use it in new ways</h4>
+                            <p>Bring the debit card, Pay in 3 and the IBAN to the first layer.</p>
+                        </div>
+                        <div class="goal">
+                            <h4>Manage your money</h4>
+                            <p>Clear amounts, a proper space for welfare, accounts within reach.</p>
+                        </div>
+                        <div class="goal">
+                            <h4>Discover, with guidance</h4>
+                            <p>A simpler tab bar for savings and investments, clearer required actions.</p>
+                        </div>
+                    </div>
+                </figure>
+                <p class="detail-body">And one rule above all: <strong>do no harm</strong>. Payments are why people open the app, so revenue, transactions, spend and budget per user had to stay stable. A good result was "no difference".</p>
+
+
+                <h3 id="research" class="detail-subtitle">Research: testing before building</h3>
+                <p class="detail-body">Tree tests in 2025 had shown where people expected to find things. In summer 2026 we put the new concept in front of 14 existing users in moderated sessions, plus a group of people who had never used Satispay.</p>
+                <p class="detail-body"><strong>The structure held.</strong> People called it cleaner and tidier, and no existing user got lost. The problems were about understanding single elements, not finding their way.</p>
+                <figure class="detail-media">
+                    <dl class="findings">
+                        <div class="finding">
+                            <dt><strong>Budget related features confused people</strong>"Extra Balance" stopped several testers: nobody could explain it.</dt>
+                            <dd><strong>Moved out of the Home</strong>It now lives in Accounts, next to the budget.</dd>
+                        </div>
+                        <div class="finding">
+                            <dt><strong>New features need an introduction</strong>Especially for people new to the app.</dt>
+                            <dd><strong>A three-step intro</strong>Shown to existing users with the update.</dd>
+                        </div>
+                        <div class="finding">
+                            <dt><strong>The card was seen, not understood</strong>Is it debit or credit? Does it cost anything?</dt>
+                            <dd><strong>Still open</strong>We shipped "Order your card". It came back in the reviews.</dd>
+                        </div>
+                    </dl>
+                </figure>
+
+
+                <h3 id="design" class="detail-subtitle">The big shifts</h3>
+                <figure class="detail-media">
+                    <div class="stage" id="home-stage">
+                        <div class="stage-tabs" role="tablist" aria-label="Parts of the new Home">
+                            <button type="button" role="tab" data-note="Every Balance in one place, with room for the accounts to come.">Accounts</button>
+                            <button type="button" role="tab" data-note="One number first. Card above it, instalments below it.">Home</button>
+                            <button type="button" role="tab" data-note="Tap the card: details, settings and your other cards in one page.">Card</button>
+                            <button type="button" role="tab" data-note="Vouchers and benefits leave the carousel and get their own space.">Welfare</button>
+                        </div>
+                        <div class="stage-phone">
+                            <img src="./images/home/accounts.png" alt="Accounts: main account and Welfare Balances in one list" />
+                            <img src="./images/home/home-2026-12.png" alt="Home: card, Balance, quick actions and Pay in 3" />
+                            <img src="./images/home/card-open.png" alt="Card page: the Red card with View details, Manage and the other cards" />
+                            <img src="./images/home/welfare.png" alt="Welfare: meal vouchers, benefits and FlexBen" />
+                        </div>
+                        <p class="stage-note" aria-live="polite"></p>
+                    </div>
+                    <p class="project-disclaimer">Try it: tap a section to move around the new Home</p>
+                </figure>
                 <ul class="detail-body">
-                    <li><strong>Existing users:</strong> Evaluated how the redesign impacted established mental models, feature discovery, and daily friction.</li>
-                    <li><strong>New users:</strong> Tested the intuitiveness, learnability, and immediate value proposition of the new Home concept without prior product bias.</li>
+                    <li><strong>The card comes first.</strong> From an icon in the corner to the top of the screen, visible every time the app opens.</li>
+                    <li><strong>Accounts are one swipe away.</strong> A row on the Home replaces both the carousel and the Accounts tab, and it can grow with new account types.</li>
+                    <li><strong>The Balance leads.</strong> One big number, with Add money and IBAN right below. Pay in 3 goes from last slide to always visible.</li>
+                    <li><strong>Pay doesn't move.</strong> Same button, same place. One tester checked it out loud, relieved it was still there.</li>
                 </ul>
-                <p class="detail-body">
-                This dual-cohort approach delivered a rich balance of qualitative feedback and behavioral metrics, ensuring the redesigned Home felt intuitive for first-time users while remaining seamless for power users.
-                </p>
                 <figure class="detail-media">
-                    <div class="project-image-wrapper is-placeholder">
-                        <p>Image placeholder<br>Usability testing with existing and new users</p>
+                    <div class="project-image-wrapper">
+                        <img class="project-image" src="./images/Image%2016_9(hidden).png" alt="The new Home next to the Satispay debit cards" />
                     </div>
-                    <p class="project-disclaimer">Usability testing with existing and new users</p>
-                </figure>
-
-
-                <h3 id="solutions" class="detail-subtitle">Solutions</h3>
-                <p class="detail-body">The proposed solution features 5 tabs: Home, Accounts, Savings, Investments and Services. Along this primary navigation a “Pay Button” entry point to all the main payments flows.<br><br>The Home page is meant to be a place where user can check their balances to start a new operation as quickly as possible. While Accounts tab is the place where all the balances and other wallets of the user can be managed simply, giving the user more space.<br><br>All the other tabs are then developed on a vertical theme, so that the user can save, invest or discover services.</p>
-                <figure class="detail-media">
-                    <div class="fluid-image-wrapper">
-                        <img class="fluid-image" src="./images/architecture-solution.png" alt="Rebuilding Satispay app information architecture" />
-                    </div>
-                    <p class="project-disclaimer">The new 5-tab navigation with the Pay button</p>
+                    <p class="project-disclaimer">The Home takes the look of your card: Red, Metal or Velvet</p>
                 </figure>
 
 
                 <h3 id="impact" class="detail-subtitle">Impact</h3>
-                <p class="detail-body">
-                The redesign successfully validated the new Home experience with zero negative impact on primary metrics or core user segments. For new users, the updated flow directly boosted activation and revenue metrics, driving higher overall transaction volume, increased spend, and growth in generated fees. 
-                </p>
+                <p class="detail-body">We tested the new Home against the old one from 9 November to 3 December, then released it to everyone.</p>
+                <p class="detail-body"><strong>No harm done.</strong> Revenue, transactions and spend per user showed no significant change.</p>
                 <figure class="detail-media">
-                    <div class="fluid-image-wrapper">
-                        <img class="fluid-image" src="./images/architecture-rollout.png" alt="Rebuilding Satispay app information architecture" />
+                    <div class="live-chart" data-chart="transactions" role="img" aria-label="Transactions per user in the first 20 days of the test. Old Home and new Home: the two lines overlap.">
+                        <p class="live-title">Transactions per user</p>
                     </div>
-                    <p class="project-disclaimer">Results of the rollout on core metrics</p>
+                    <p class="project-disclaimer">Two lines, one on top of the other: exactly what we wanted</p>
                 </figure>
-                <p class="detail-body"> 
-                Additionally, analyzing downstream user behavior revealed valuable engagement shifts across secondary features. For instance, taps on the <em>Savings</em> tab increased as users actively navigated to check their total balance, turning an architectural shift into a catalyst for organic feature discovery without increasing user friction.
-                </p>
-
-
-                <h3 id="reflection" class="detail-subtitle">Reflections and key learnings</h3>
+                <p class="detail-body"><strong>More people got a card, and used it.</strong> The lift was strongest in the first days and held for both new (+13%) and existing users (+16.5%).</p>
                 <figure class="detail-media">
-                    <div class="fluid-image-wrapper">
-                        <img class="fluid-image" src="./images/architecture-impact.png" alt="Rebuilding Satispay app information architecture" />
+                    <div class="live-chart" data-chart="cards" role="img" aria-label="Share of users who ordered a card in the first 20 days of the test. The new Home line stays above the old one from the first day.">
+                        <p class="live-title">Users who ordered a card</p>
                     </div>
-                    <p class="project-disclaimer">Engagement shifts on secondary features after the rollout</p>
+                    <p class="project-disclaimer">First 20 days after joining the test.</p>
                 </figure>
-                <p class="detail-body">
-                Isolating key high-intent data points, metrics users actively check created a strategic opportunity to surface relevant product features without disrupting the core user flow. 
-                <br><br>
-                By placing high-value offerings alongside high-visibility touchpoints, we seamlessly exposed users to context-aware features, such as setting up an <em>Invested Money Box</em>. This strategy turned routine balance checks into moments of organic product discovery, directly supporting our monetization and cross-selling goals.
-                </p>
+                <p class="detail-body"><strong>The IBAN got found.</strong> Showing it under the Balance brought 50% more people to the activation, and 5.9% more completed it.</p>
+                <p class="detail-body"><strong>Visibility wasn't always enough.</strong> Visits to Pay in 3 almost doubled (+97%), but instalment payments didn't move.</p>
 
+
+                <h3 id="reflection" class="detail-subtitle">What we learned</h3>
+                <p class="detail-body">Store reviews and our monthly survey, collected by our user researcher, told us how the new Home landed.</p>
+                <p class="detail-lead detail-body">People stayed as happy as before</p>
+                <figure class="detail-media">
+                    <div class="live-chart" data-chart="nps" role="img" aria-label="Weekly NPS of active users from September to December 2026, with no drop after the release.">
+                        <p class="live-title">Would you recommend Satispay?</p>
+                    </div>
+                    <p class="project-disclaimer">Weekly NPS, active users. It measures the whole app, and the change around the release is within the margin of error.</p>
+                </figure>
+                <p class="detail-lead detail-body">But simplicity is what they miss</p>
+                <p class="detail-body">In December, about one in six tagged survey comments said the app had become more complicated or less intuitive.</p>
+                <figure class="detail-media">
+                    <div class="voices">
+                        <figure class="voice">
+                            <blockquote>"Well made, pleasant design, clear and intuitive interface."</blockquote>
+                            <figcaption>App Store, 14 December</figcaption>
+                        </figure>
+                        <figure class="voice">
+                            <blockquote>"I struggled to find my way at first. Once I explored the new layout, it was fine."</blockquote>
+                            <figcaption>Survey, 20 December</figcaption>
+                        </figure>
+                        <figure class="voice">
+                            <blockquote>"The interface now floats above the offer of a new card (debit?), which feels unnatural."</blockquote>
+                            <figcaption>App Store, 14 December</figcaption>
+                        </figure>
+                        <figure class="voice">
+                            <blockquote>"The main screen really has too many things. Less is more!"</blockquote>
+                            <figcaption>Survey, 17 December</figcaption>
+                        </figure>
+                    </div>
+                    <p class="project-disclaimer">Comments from the first weeks, translated from Italian</p>
+                </figure>
+                <p class="detail-lead detail-body">What I take from it</p>
+                <ul class="detail-body">
+                    <li><strong>Explain the card, don't just show it.</strong> The tests warned us, the reviews confirmed it. <em>Next:</em> say what it is and what it costs, right on the entry point.</li>
+                    <li><strong>Let people make it simpler.</strong> Many only want to pay. <em>Next:</em> hide or reorder what you don't use.</li>
+                    <li><strong>One message at a time.</strong> Pop-ups and promotions are a common complaint, and they undo a clean layout. <em>Next:</em> a single slot, with a clear priority.</li>
+                    <li><strong>Wait for the final numbers.</strong> The first readout looked much stronger than the final +15.8%. Still a great result, but a different story.</li>
+                </ul>
 
             </div>
         </div>
@@ -154,8 +279,46 @@
         window.addEventListener('scroll', updateActiveNav, { passive: true });
         updateActiveNav();
     </script>
+    <script>
+        // Interactive Home: the tabs change the screen on the phone
+        (function () {
+            var stage = document.getElementById('home-stage');
+            if (!stage) return;
+            var tabs = Array.prototype.slice.call(stage.querySelectorAll('[role="tab"]'));
+            var screens = stage.querySelectorAll('.stage-phone img');
+            var note = stage.querySelector('.stage-note');
+            var current = 0;
+
+            function show(i) {
+                Array.prototype.forEach.call(screens, function (img, n) {
+                    img.style.setProperty('--from', n < i ? '-24px' : '24px');
+                    img.classList.toggle('is-on', n === i);
+                    img.setAttribute('aria-hidden', String(n !== i));
+                });
+                tabs.forEach(function (t, n) {
+                    t.setAttribute('aria-selected', String(n === i));
+                    t.tabIndex = n === i ? 0 : -1;
+                });
+                note.textContent = tabs[i].getAttribute('data-note');
+                current = i;
+            }
+
+            tabs.forEach(function (t, i) {
+                t.addEventListener('click', function () { show(i); });
+                t.addEventListener('keydown', function (e) {
+                    var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                    if (!step) return;
+                    e.preventDefault();
+                    show((current + step + tabs.length) % tabs.length);
+                    tabs[current].focus();
+                });
+            });
+            show(1);
+        })();
+    </script>
     <script src="reveal.js"></script>
     <script src="count-up.js"></script>
     <script src="parallax.js"></script>
+    <script src="live-chart.js"></script>
 </body>
 </html>

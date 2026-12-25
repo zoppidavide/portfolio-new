@@ -550,6 +550,32 @@ h1 {
     transform: scale(1.05);
 }
 
+/* Animated cover of the Home case study (home-cover.js): background follows the theme */
+.project-content .home-cover {
+    position: relative;
+    background-color: var(--surface-elevated);
+}
+
+.home-cover canvas {
+    position: absolute;
+    left: 0;
+    top: 7%;
+    width: 100%;
+    height: 135%; /* taller than the card: the empty bottom of the phone is cropped */
+}
+
+.home-cover .project-image {
+    display: none;
+}
+
+.home-cover.is-failed canvas {
+    display: none;
+}
+
+.home-cover.is-failed .project-image {
+    display: block;
+}
+
 .project-info {
     display: flex;
     flex-direction: column;

@@ -1,0 +1,383 @@
+/* Extra components for project.html (new Home case study). Everything else comes from style.css. */
+
+/* Flat, theme-aware background behind the case study images, with no edge */
+.detail-media > .project-image-wrapper {
+    background-color: var(--surface-elevated);
+    border-color: transparent;
+}
+
+/* How the app changed: four phases, two per row */
+.phases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.phase {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 24px;
+    border-radius: 24px;
+    background-color: var(--surface-elevated);
+}
+
+.phase-screen {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 380px;
+    margin-bottom: 20px;
+}
+
+.phase-screen img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.1));
+}
+
+.phase-date {
+    color: var(--text-info);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 15px;
+}
+
+.phase-title {
+    margin-top: 2px;
+    color: var(--text-primary);
+    font-family: 'Funnel Display', 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.phase-text {
+    margin-top: 6px;
+    color: var(--text-body);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.phase-tabs {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 17px;
+}
+
+/* The goal: three cards */
+.goals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.goal {
+    padding: 20px;
+    border-radius: 24px;
+    background-color: var(--surface-elevated);
+}
+
+.goal h4 {
+    color: var(--text-primary);
+    font-family: 'Funnel Display', 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+    min-height: 40px;
+}
+
+.goal p {
+    margin-top: 10px;
+    color: var(--text-body);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* Research: what we saw, what changed */
+.findings {
+    display: grid;
+    margin: 0;
+    padding: 4px 24px;
+    border-radius: 24px;
+    background-color: var(--surface-elevated);
+}
+
+.finding {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.finding:last-child {
+    border-bottom: 0;
+}
+
+.finding dt,
+.finding dd {
+    margin: 0;
+    color: var(--text-body);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.finding dt strong,
+.finding dd strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.finding dd strong {
+    color: var(--text-info);
+}
+
+/* Interactive Home: pick a part, the phone follows */
+.stage {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    padding: 24px;
+    border-radius: 24px;
+    overflow: hidden;
+    background-color: var(--surface-elevated);
+}
+
+.stage-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 100px;
+    background-color: var(--bg);
+}
+
+.stage-tabs button {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 100px;
+    background: none;
+    color: var(--text-secondary);
+    font-family: 'Funnel Display', 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.stage-tabs button:hover {
+    color: var(--text-primary);
+}
+
+.stage-tabs button[aria-selected="true"] {
+    background-color: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.stage-tabs button:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+.stage-phone {
+    position: relative;
+    width: 268px;
+    aspect-ratio: 393 / 852;
+    filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.12));
+}
+
+.stage-phone img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateX(var(--from, 24px));
+    transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage-phone img.is-on {
+    opacity: 1;
+    transform: none;
+}
+
+.stage-note {
+    max-width: 380px;
+    min-height: 40px;
+    color: var(--text-body);
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+}
+
+/* Live charts (live-chart.js) */
+.live-chart {
+    --live-accent: #ff3d00;
+    --live-muted: #b4b4b4;
+    --live-grid: rgba(0, 0, 0, 0.12);
+    --live-label: #717171;
+    --live-bg: #f6f6f6;
+    --live-ink: #000000;
+    padding: 20px 20px 14px;
+    border-radius: 24px;
+    background-color: var(--surface-elevated);
+}
+
+:root[data-theme="dark"] .live-chart {
+    --live-accent: #ff5a26;
+    --live-muted: #6f6f6f;
+    --live-grid: rgba(255, 255, 255, 0.14);
+    --live-label: #a0a0a0;
+    --live-bg: #1a1a1a;
+    --live-ink: #f5f5f5;
+}
+
+.live-chart canvas {
+    display: block;
+    width: 100%;
+    height: 240px;
+    cursor: crosshair;
+    touch-action: pan-y;
+}
+
+.live-title {
+    margin-bottom: 10px;
+    color: var(--text-primary);
+    font-family: 'Funnel Display', 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.live-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.live-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.live-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-body);
+}
+
+.live-item i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live-muted);
+}
+
+.live-item.is-accent i {
+    background: var(--live-accent);
+}
+
+.live-when {
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* What people said */
+.voices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.voice {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0;
+    padding: 20px;
+    border-radius: 24px;
+    background-color: var(--surface-elevated);
+}
+
+.voice blockquote {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 21px;
+}
+
+.voice figcaption {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+@media (max-width: 560px) {
+    .goals,
+    .voices {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .goal h4 {
+        min-height: 0;
+    }
+
+    .phases {
+        gap: 8px;
+    }
+
+    .phase {
+        padding: 14px 14px 18px;
+        border-radius: 20px;
+    }
+
+    .phase-screen {
+        height: auto;
+        aspect-ratio: 393 / 852;
+        margin-bottom: 14px;
+    }
+
+    .phase-title {
+        font-size: 16px;
+    }
+
+    .finding {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .stage {
+        padding: 16px 12px 20px;
+    }
+
+    .stage-tabs button {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    .live-chart {
+        padding: 16px 14px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stage-phone img {
+        transform: none;
+        transition: none;
+    }
+}

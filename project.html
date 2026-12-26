@@ -37,6 +37,7 @@
                         <a href="#design">Design choices</a>
                         <a href="#impact">Impact</a>
                         <a href="#reflection">What we learned</a>
+                        <a href="#tutorial">Introducing the change</a>
                     </nav>
                 </div>
             </div>
@@ -245,6 +246,24 @@
                     <li><strong>Wait for the final numbers.</strong> The first readout looked much stronger than the final +15.8%. Still a great result, but a different story.</li>
                 </ul>
 
+                <h3 id="tutorial" class="detail-subtitle">Introducing the change</h3>
+                <p class="detail-body">The feedback kept pointing at clarity: <strong>what moved, and how do I use my card?</strong> So we built on the first version with a push notification and a three-step tutorial, one idea at a time: the new Home, the way into your cards, all your accounts. Then straight back to the Home.</p>
+
+                <!-- Push → tutorial → Home prototype. The iframe loads home-tutorial-prototype.html -->
+                <figure class="detail-media">
+                    <div class="proto-frame" id="tutorial-frame" data-theme="light">
+                        <button type="button" class="proto-switch" role="switch" aria-checked="false" aria-label="Switch the prototype to dark mode">
+                            <span class="proto-switch-track">
+                                <span class="proto-switch-thumb"></span>
+                                <span class="proto-switch-icon proto-switch-icon-sun"><img src="./images/sun-shine-20.svg" alt="" /></span>
+                                <span class="proto-switch-icon proto-switch-icon-moon"><img src="./images/moon-light-20.svg" alt="" /></span>
+                            </span>
+                        </button>
+                        <iframe class="proto-iframe" title="Interactive prototype: push notification, three-step tutorial and the new Home" loading="lazy" allowtransparency="true"></iframe>
+                    </div>
+                    <p class="project-disclaimer">Tap the notification and go through the tutorial. Screens translated from Italian.</p>
+                </figure>
+
             </div>
         </div>
     </div>
@@ -316,6 +335,7 @@
             show(1);
         })();
     </script>
+    <script src="home-flow.js"></script>
     <script src="reveal.js"></script>
     <script src="count-up.js"></script>
     <script src="parallax.js"></script>

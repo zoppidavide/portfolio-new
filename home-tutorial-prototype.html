@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satispay new Home tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--sheet:#fff;--title:#290402;--body:#3e3e3e;--dot:#e5e5e5;--dot-on:#232323;--btn:#ededed;--btn-ink:#232323;--grab:#ccc;--close:#fff;--close-ink:#1a1a1a}
+html.dark{--sheet:#121212;--title:#fff;--body:#c7c7c7;--dot:#3a3a3a;--dot-on:#f5f5f5;--btn:#2a2a2a;--btn-ink:#f5f5f5;--grab:#4a4a4a;--close:#2a2a2a;--close-ink:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',-apple-system,system-ui,sans-serif;background:#e6e6e6;-webkit-font-smoothing:antialiased}
+html.dark body{background:#1a1a1a}
+html.embed body{background:transparent}
+body.touch,body.touch button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2734%27%20height=%2734%27%3E%3Ccircle%20cx=%2717%27%20cy=%2717%27%20r=%2714.5%27%20fill=%27none%27%20stroke=%27rgba%280,0,0,.28%29%27%20stroke-width=%271.5%27/%3E%3Ccircle%20cx=%2717%27%20cy=%2717%27%20r=%2712.25%27%20fill=%27rgba%28128,128,128,.5%29%27%20stroke=%27rgba%28255,255,255,.95%29%27%20stroke-width=%271.5%27/%3E%3C/svg%3E") 17 17,pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* device: 393x852 screen with the same bezel as the other phones in the case study */
+#stage{position:fixed;inset:0}
+.device{position:absolute;left:50%;top:50%;width:393px;height:852px;margin:-426px 0 0 -196.5px;border-radius:52px;background:#000;box-shadow:0 0 0 9px #000,0 0 0 12px #212121,0 0 0 13.5px #767677,0 0 0 19.4px #464646}
+.screen{position:relative;width:393px;height:852px;border-radius:52px;overflow:hidden;background:#f6f6f6;isolation:isolate}
+.island{position:absolute;z-index:9;top:12px;left:134.5px;width:124px;height:36px;border-radius:20px;background:#000}
+.home{position:absolute;inset:0;width:393px;height:852px;display:block}
+.home.is-dark,html.dark .home{display:none}
+html.dark .home.is-dark{display:block}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.2);transition:opacity .4s ease}
+
+/* lock screen with the push notification: "Notification - Collapsed" from the design file (370x82, glass) */
+.lock{position:absolute;inset:0;z-index:5;cursor:inherit;transition:opacity .45s ease,transform .45s cubic-bezier(.32,.72,0,1),visibility 0s}
+.lock .wall{position:absolute;inset:0;width:393px;height:852px;display:block}
+.notif{position:absolute;left:12px;top:634px;width:370px;height:82px;border-radius:24px;text-align:left;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;font-size:15px;line-height:18px;animation:notif-in .55s .35s cubic-bezier(.22,1,.36,1) backwards;transition:transform .15s}
+.notif img{position:absolute;inset:0;width:370px;height:82px;display:block}
+.notif strong,.notif span,.notif time{position:absolute;white-space:nowrap}
+.notif strong{left:62px;top:14px;font-weight:600;letter-spacing:-.1px}
+.notif span{left:62px;top:32px;letter-spacing:-.1px}
+.notif time{right:15px;top:14px;color:rgba(255,255,255,.5)}
+.notif:active{transform:scale(.975)}
+@keyframes notif-in{from{opacity:0;transform:translateY(22px) scale(.96)}}
+
+.sheet{position:absolute;left:0;top:62px;width:393px;height:790px;border-radius:38px 38px 0 0;background:var(--sheet);color:var(--title);overflow:hidden;transition:transform .5s cubic-bezier(.32,.72,0,1),background-color .3s}
+.grabber{position:absolute;top:6px;left:166.5px;width:60px;height:4px;border-radius:2px;background:var(--grab);z-index:3}
+.close{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;background:var(--close);color:var(--close-ink);box-shadow:0 0 0 .5px rgba(128,128,128,.25),0 4px 14px rgba(0,0,0,.10);display:grid;place-items:center;z-index:3}
+
+.track{position:absolute;left:0;top:78px;display:flex;width:1179px;transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.step{width:393px;flex:none;padding:0 16px}
+.art{position:relative;width:361px;height:466px;border-radius:16px;overflow:hidden}
+.art canvas,.art .poster{position:absolute;left:7px;top:2px;width:347px;height:464px;display:block}
+.art .poster{display:none}
+.art.is-failed .poster{display:block}
+.art.is-failed canvas{display:none}
+/* fade as in the design file: 281px tall from y=186, solid at 95% */
+.art::after{content:"";position:absolute;left:0;top:186px;width:361px;height:281px;background:linear-gradient(to bottom,transparent 0,var(--sheet) 95%);pointer-events:none}
+.step h2{font-family:'Bricolage Grotesque','Inter',sans-serif;font-variation-settings:'opsz' 72;font-weight:800;font-size:24px;line-height:28px;text-align:center;height:32px;letter-spacing:-.2px}
+.step p{margin-top:8px;font-size:16px;line-height:22px;text-align:center;color:var(--body);padding:0 6px}
+
+.dots{position:absolute;top:668px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--dot);transition:background-color .25s}
+.dots i.on{background:var(--dot-on)}
+.cta{position:absolute;top:698px;left:16px;width:361px;height:52px;border-radius:12px;background:var(--btn);color:var(--btn-ink);font-size:14px;font-weight:600;transition:background-color .25s,transform .12s}
+.cta.is-primary{background:#ff3d00;color:#fff}
+.cta:active{transform:scale(.98)}
+button:focus-visible{outline:2px solid #0a6fd6;outline-offset:2px}
+
+.hint{position:absolute;left:50%;top:auto;bottom:12px;transform:translate(-50%,0);white-space:nowrap;padding:8px 14px;font-size:14px;line-height:18px;font-weight:600;color:#4a4a4a;transition:opacity .3s,visibility 0s}
+.hint span{display:block;animation:breathe 2s ease-in-out infinite}
+html.dark .hint{color:#bdbdbd}
+@keyframes breathe{50%{opacity:.45}}
+
+.sheet{transition-delay:0s}
+.is-tutorial .sheet{transition-delay:.2s,0s}
+.is-lock .sheet,.is-home .sheet{transform:translateY(100%);visibility:hidden}
+.is-home .sheet{transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s .5s}
+.is-lock .sheet,.is-lock .dim{transition:none}
+.is-lock .dim,.is-home .dim{opacity:0;pointer-events:none}
+.is-tutorial .lock,.is-home .lock{opacity:0;visibility:hidden;transform:scale(1.05);transition:opacity .45s ease,transform .45s cubic-bezier(.32,.72,0,1),visibility 0s .45s}
+.hint.is-off{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+@media (prefers-reduced-motion:reduce){.sheet,.track,.dim,.lock,.hint{transition:none!important}.notif,.hint span{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="device" id="device">
+    <div class="screen is-lock" id="screen">
+      <div class="island" aria-hidden="true"></div>
+      <img class="home" src="images/home/tutorial/home.png" alt="The new Satispay Home">
+      <img class="home is-dark" src="images/home/tutorial/home-dark.png" alt="The new Satispay Home in dark mode">
+      <div class="dim"></div>
+      <div class="lock" id="lock">
+        <img class="wall" src="images/home/tutorial/lock.jpg" alt="">
+        <button class="notif" type="button" id="notif" aria-label="Notification from Satispay: The app has a new look! Open it">
+          <img src="images/home/tutorial/notification.png" alt="">
+          <strong>The app has a new look!</strong>
+          <span>Discover your account, your cards,<br>and what's new in the app</span>
+          <time>9:41 AM</time>
+        </button>
+      </div>
+      <div class="sheet" role="dialog" aria-label="Tutorial about the new Home" id="sheet">
+        <div class="grabber" aria-hidden="true"></div>
+        <button class="close" type="button" id="close" aria-label="Close the tutorial">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg>
+        </button>
+        <div class="track" id="track" aria-live="polite">
+          <section class="step">
+            <div class="art" data-anim="home"><canvas role="img" aria-label="Animation of the new Home"></canvas><img class="poster" src="images/home/tutorial/poster.jpg" alt=""></div>
+            <h2>We've updated the Home</h2>
+            <p>A quick look at what changed and everything that's new in the app</p>
+          </section>
+          <section class="step">
+            <div class="art" data-anim="cards"><canvas role="img" aria-label="Animation: opening the card from the Home"></canvas><img class="poster" src="images/home/tutorial/poster.jpg" alt=""></div>
+            <h2>Quick access to your cards</h2>
+            <p>Tap or swipe on your card to see its details and manage your cards</p>
+          </section>
+          <section class="step">
+            <div class="art" data-anim="accounts"><canvas role="img" aria-label="Animation: swiping between accounts"></canvas><img class="poster" src="images/home/tutorial/poster.jpg" alt=""></div>
+            <h2>All your accounts, closer!</h2>
+            <p>Swipe sideways to see all your accounts together and manage them with ease</p>
+          </section>
+        </div>
+        <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button class="cta" type="button" id="cta">Continue</button>
+      </div>
+    </div>
+  </div>
+  <button class="hint" type="button" id="hint"><span>Tap to start</span></button>
+</div>
+<script src="images/home/tutorial/animations.js"></script>
+<script>
+(function () {
+  var PLAYER = 'https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.84.0/+esm';
+  var qp = new URLSearchParams(location.search);
+  var root = document.documentElement;
+  var device = document.getElementById('device');
+  var screenEl = document.getElementById('screen');
+  var lock = document.getElementById('lock');
+  var notif = document.getElementById('notif');
+  var hint = document.getElementById('hint');
+  var track = document.getElementById('track');
+  var cta = document.getElementById('cta');
+  var dots = document.querySelectorAll('#dots i');
+  var steps = document.querySelectorAll('.step');
+  var arts = document.querySelectorAll('.art');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var players = [];
+  var step = 0;
+  var state = 'lock';
+  var inView = true;
+
+  if (qp.get('embed') === '1') root.classList.add('embed');
+  if (qp.get('cursor') === 'touch') document.body.classList.add('touch');
+
+  function fit() {
+    // 441 x 891 = screen plus bezel. Same size as the plans paywall prototype, with room for the hint below
+    var k = root.classList.contains('embed') ? .85 : 1;
+    var s = k * Math.min(1, (innerHeight - 24) / 891, (innerWidth - 24) / 441);
+    if (!root.classList.contains('embed')) s = Math.min(s, (innerHeight - 100) / 891);
+    device.style.transform = 'scale(' + s + ')';
+    var margin = (innerHeight - 891 * s) / 2;
+    hint.style.bottom = Math.max(4, (margin - hint.offsetHeight) / 2) + 'px';
+  }
+
+  // Only the animation on screen plays
+  function sync() {
+    players.forEach(function (p, i) {
+      if (!p || !p.ready) return;
+      if (i === step && state === 'tutorial' && inView && !reduced.matches) p.player.play();
+      else p.player.pause();
+    });
+  }
+
+  function show(i) {
+    step = i;
+    track.style.transform = 'translateX(' + (-393 * i) + 'px)';
+    Array.prototype.forEach.call(dots, function (d, n) { d.classList.toggle('on', n === i); });
+    Array.prototype.forEach.call(steps, function (s, n) { s.setAttribute('aria-hidden', String(n !== i)); });
+    cta.textContent = i === 2 ? 'Go to Home' : 'Continue';
+    cta.classList.toggle('is-primary', i === 2);
+    sync();
+  }
+
+  // lock (notification) -> tutorial -> home
+  function go(next) {
+    state = next;
+    screenEl.classList.remove('is-lock', 'is-tutorial', 'is-home');
+    screenEl.classList.add('is-' + next);
+    lock.inert = next !== 'lock';
+    sheet.inert = next !== 'tutorial';
+    hint.firstChild.textContent = next === 'home' ? 'Tap to restart' : 'Tap to start';
+    hint.classList.toggle('is-off', next === 'tutorial');
+    sync();
+  }
+
+  function start() {
+    if (state !== 'lock') return;
+    players.forEach(function (p) { if (p && p.ready) p.player.setFrame(0); });
+    show(0);
+    go('tutorial');
+  }
+
+  function restart() {
+    show(0);
+    go('lock');
+  }
+
+  // Each animation ships twice, light and dark: switching theme swaps the file
+  function source(i) {
+    var key = arts[i].getAttribute('data-anim') + (root.classList.contains('dark') ? 'Dark' : '');
+    return Uint8Array.from(atob(window.HOME_TUTORIAL_LOTTIES[key]), function (c) { return c.charCodeAt(0); }).buffer;
+  }
+
+  function load(i) {
+    var p = players[i];
+    if (!p.ready) return; // the load listener picks up the new theme
+    p.ready = false;
+    p.dark = root.classList.contains('dark');
+    p.player.load({ data: source(i), autoplay: false, loop: true, layout: { fit: 'contain', align: [0.5, 0] } });
+  }
+
+  function setTheme(t) {
+    var dark = t === 'dark';
+    if (dark === root.classList.contains('dark')) return;
+    root.classList.toggle('dark', dark);
+    players.forEach(function (p, i) { if (p) load(i); });
+  }
+
+  lock.addEventListener('click', start);
+  hint.addEventListener('click', function () { if (state === 'lock') start(); else if (state === 'home') restart(); });
+  cta.addEventListener('click', function () { if (step < 2) show(step + 1); else go('home'); });
+  document.getElementById('close').addEventListener('click', function () { go('home'); });
+  addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d) return;
+    if (d.type === 'home-tutorial-theme') setTheme(d.theme);
+    if (d.type === 'home-tutorial-visible') { inView = d.visible; sync(); }
+  });
+  addEventListener('resize', fit);
+
+  fit();
+  if (qp.get('theme') === 'dark') setTheme('dark');
+  show(0);
+  go('lock');
+
+  function fail() { Array.prototype.forEach.call(arts, function (a) { a.classList.add('is-failed'); }); }
+  var data = window.HOME_TUTORIAL_LOTTIES;
+  if (!data) return fail();
+
+  import(PLAYER).then(function (lib) {
+    Array.prototype.forEach.call(arts, function (art, i) {
+      var player = new lib.DotLottie({
+        canvas: art.querySelector('canvas'),
+        data: source(i),
+        autoplay: false,
+        loop: true,
+        layout: { fit: 'contain', align: [0.5, 0] },
+        renderConfig: { autoResize: true }
+      });
+      var entry = players[i] = { player: player, ready: false, dark: root.classList.contains('dark') };
+      player.addEventListener('load', function () {
+        entry.ready = true;
+        // the theme may have changed while the file was loading
+        if (entry.dark !== root.classList.contains('dark')) return load(i);
+        player.setFrame(0);
+        sync();
+      });
+      player.addEventListener('loadError', function () { art.classList.add('is-failed'); });
+    });
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>
